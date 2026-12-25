@@ -2,6 +2,12 @@
 
 A browser companion to [SafeVoice Android](https://github.com/yashpotdukhe84/SAFEVOICE), built with React, TypeScript, Express and a Progressive Web App manifest. The Android application is independent.
 
+## Live demo
+
+[Open SAFEVOICE-Web](https://safevoice-web.onrender.com) · [API health](https://safevoice-web.onrender.com/api/health)
+
+Hosted on Render Free in Singapore. The first visit after inactivity may take a moment. Use only disposable demo credentials; data is not durable.
+
 ## Features
 
 - Email/password registration and login: BCrypt cost 12, random opaque cookie sessions stored as hashes, rate limits and origin checks.
