@@ -12,7 +12,7 @@ Hosted on Render Free in Singapore. The first visit after inactivity may take a 
 
 - Email/password registration and login: BCrypt cost 12, random opaque cookie sessions stored as hashes, rate limits and origin checks.
 - Optional Google OAuth2 / OpenID Connect: authorization code with PKCE, state, nonce, verified email and ID token validation. Existing accounts are never automatically linked by email.
-- Voice recognition in compatible browsers while the tab is visible, an exact emergency phrase, 15-minute session and 8-second cancel window.
+- Voice recognition in compatible browsers while the tab is visible, an emergency phrase, 15-minute session and 8-second cancel window.
 - User-authorized GPS, locally saved trusted contact, manual SOS and test mode. Test mode never sends messages. SOS draft mode opens the native SMS composer for review; it does not send automatically.
 - Installable PWA on supporting browsers. Offline fallback does not offer safety monitoring.
 
@@ -34,6 +34,14 @@ Set `NODE_ENV=production`, `APP_ORIGIN` to the public HTTPS origin (Render can p
 Configure a Google Web OAuth client in your own Google Cloud project. Set the redirect URI to `https://your-host/auth/google/callback`. Store `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as hosting environment variables. Never commit credentials. Google login remains disabled until both are set. Firebase is not needed for the BCrypt/OAuth2 backend.
 
 Build: `npm ci && npm run build`. Start: `npm start`. Health: `/api/health`.
+
+## Microphone and voice troubleshooting
+
+1. On the dashboard, choose **Test** (no contact or location access required).
+2. Click **Test microphone**, allow browser access, and speak. The signal meter should move.
+3. Start voice monitoring and wait for the listening status. Say **SafeVoice emergency**. The transcript appears on the dashboard; a final matching phrase starts an 8-second countdown. The test never sends an SMS.
+4. If permission is blocked, open Chrome's site controls, allow Microphone, and reload. Check the selected input in Chrome and Windows microphone privacy settings. If recognition reports a network or service error, use regular Chrome with internet access. The microphone test independently verifies audio input; it does not prove speech recognition is available. Use manual SOS if recognition is unavailable.
+5. Choose English (India), English (US), or English (UK) in the session guide. Keep this tab open and visible.
 
 ## Safety and browser limitations
 

@@ -1,6 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import {rateLimit} from 'express-rate-limit';
 import {OAuth2Client} from 'google-auth-library';
 import {randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -26,6 +26,7 @@ const dummyHash=await hashPassword(token());
 app.set('trust proxy',1);
 app.disable('x-powered-by');
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'",'data:'],connectSrc:["'self'"],objectSrc:["'none'"],frameAncestors:["'none'"],upgradeInsecureRequests:secure?[]:null}},crossOriginEmbedderPolicy:false}));
+app.use((_req,res,next)=>{res.set('Permissions-Policy','microphone=(self), geolocation=(self), camera=()');next()});
 app.use(express.json({limit:'12kb'}));
 app.use('/api',(_req,res,next)=>{res.set('Cache-Control','no-store');next()});
 app.use('/auth',(_req,res,next)=>{res.set('Cache-Control','no-store');next()});
